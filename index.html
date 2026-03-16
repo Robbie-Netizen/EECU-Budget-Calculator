@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EECU Budget Calculator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script type="module" src="./script.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,12 +14,12 @@
     <header>
         <nav>
             <img src="/images/logo 1.png" alt="EECU logo" />
-            <a href="">Savings &amp; Checking</a>
-            <a href="">Loans &amp; Credit Cards</a>
-            <a href="">Online &amp; Mobile</a>
-            <a href="">News &amp; Resources</a>
-            <a href="">Money 101</a>
-            <a href="">Insure &amp; Invest</a>
+            <a href="#">Savings &amp; Checking</a>
+            <a href="#">Loans &amp; Credit Cards</a>
+            <a href="#">Online &amp; Mobile</a>
+            <a href="#">News &amp; Resources</a>
+            <a href="#">Money 101</a>
+            <a href="#">Insure &amp; Invest</a>
         </nav>
         <h1>Budget Calculator</h1>
     </header>
@@ -85,7 +86,7 @@
                     <option value="hobby">Hobby</option>
                 </select>
                 <span class="lifestyle-cost"></span>
-                
+
             </template>
 
             <template class="future-proofing-page">
@@ -97,9 +98,10 @@
                 <span class="future-proofing-cost"></span>
             </template>
         </section>
+
         <section class="output">
             <h3>Monthly Budget</h3>
-            <canvas></canvas>
+            <canvas id="budget-chart"></canvas>
             <section class="stats-section">
                 <div class="stats scrollable">
                     <ul>
