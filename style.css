@@ -16,6 +16,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap');
 
+/* General Formatting */
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -67,6 +68,7 @@ main {
     gap: 100px;
 }
 
+/* Page Navigation */
 .navigation {
     align-self: center;
     justify-self: end;
@@ -79,16 +81,27 @@ main {
 
 }
 
-.inputs {
-    background-color: white;
-    border-top: 10px solid #0054A4;
-    width: calc(100% * 5/9);
-    height: 500px;
+.back,
+.next {
+    background: #0054A4;
+    color: white;
     display: flex;
-    flex-flow: column nowrap;
-    align-items: flex-start;
+    width: 150px;
+    height: 50px;
+    padding: 5px 37px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: #FFF;
+    text-align: center;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
 }
 
+/* Progress Tracker */
 .progress {
     max-width: 81.25%;
     align-self: auto;
@@ -98,28 +111,25 @@ main {
     margin-top: 25px;
 }
 
-.sky-blue {
-    background-color: #E8F3FC;
-    color: black;
+
+span[id^="visible-page-"] {
     width: 70px;
     height: 70px;
     border-radius: 100px;
     text-align: center;
     align-content: center;
     font-size: 36px;
+}
+
+.sky-blue {
+    background-color: #E8F3FC;
+    color: black;
 }
 
 .blue {
     background-color: #0054A4;
     color: white;
-    width: 70px;
-    height: 70px;
-    border-radius: 100px;
-    text-align: center;
-    align-content: center;
-    font-size: 36px;
 }
-
 
 [id^="line"] {
     width: 75px;
@@ -138,6 +148,17 @@ main {
 
 .none {
     background: var(--secondary-color);
+}
+
+/* Inputs/Left-Hand Side */
+.inputs {
+    background-color: white;
+    border-top: 10px solid #0054A4;
+    width: calc(100% * 5/9);
+    height: 500px;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
 }
 
 #current-page {
@@ -167,6 +188,10 @@ main {
         & option {
             font-size: 16px;
         }
+
+        & .job-options {
+            font-size: 20px;
+        }
     }
 
     & label {
@@ -183,30 +208,167 @@ main {
         color: #000;
         font-size: 24px;
     }
-
-
 }
 
-.back,
-.next {
-    background: #0054A4;
-    color: white;
+#current-page:has(.item-entry) {
+    display: grid;
+    grid-template-areas:
+        "title   title"
+        "entry   list"
+        "entry   total";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 32px;
+    align-items: start;
+}
+
+#current-page:has(.item-entry) h3 {
+    grid-area: title;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 25px 0 16px 50px;
+}
+
+.item-entry {
+    grid-area: entry;
     display: flex;
-    width: 150px;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 50px;
+}
+
+.item-name-input {
+    background: #0054A4;
+    color: #fff;
+    font-size: 18px;
     height: 50px;
-    padding: 5px 37px;
-    justify-content: center;
+    padding: 5px 16px;
+    border: none;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.item-name-input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 15px;
+}
+
+.cost-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.item-cost-input {
+    width: 140px;
+    height: 50px;
+    padding: 5px 12px;
+    background: #E8F3FC;
+    border: 2px solid #0054A4;
+    box-sizing: border-box;
+    color: #000;
+    font-size: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.item-cost-input::-webkit-inner-spin-button,
+.item-cost-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.add-btn {
+    background: #0054A4;
+    color: #fff;
+    font-size: 20px;
+    height: 50px;
+    padding: 0 20px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+}
+
+.add-btn:hover {
+    background: #00408a;
+}
+
+/* Section total — right column, bottom */
+.section-total {
+    grid-area: total;
+    font-size: 20px;
+    color: #000;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 2px solid #0054A4;
+    padding-top: 8px;
+    margin-right: 24px;
+}
+
+.section-total-amount {
+    color: #0054A4;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* Stack name input above cost+button row */
+
+/* Item list — right column, top */
+.item-list {
+    grid-area: list;
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-right: 24px;
+}
+
+.item-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.item-list::-webkit-scrollbar-thumb {
+    background: #0054A4;
+    border-radius: 2px;
+}
+
+.item-row {
+    display: flex;
     align-items: center;
     gap: 10px;
-    flex-shrink: 0;
-    color: #FFF;
-    text-align: center;
-    font-size: 32px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+    font-size: 16px;
+    padding: 4px 0;
+    border-bottom: 1px solid #d0e6f7;
 }
 
+.item-name {
+    flex: 1;
+    color: #000;
+}
+
+.item-cost {
+    color: #0054A4;
+    font-weight: 500;
+    min-width: 80px;
+    text-align: right;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #940000;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.remove-btn:hover {
+    color: #ff0000;
+}
+
+/* Outputs/Right-Hand Side */
 .output {
     background-color: white;
     border-top: 10px solid #0054A4;
@@ -215,101 +377,105 @@ main {
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
-    gap: auto;
 
-    /* grid-template-areas: "title title"
-                         "graph graph"
-                         "stats arrow"; */
     & h3 {
-        margin: 20px;
-        grid-area: title;
         text-align: center;
         color: #000;
         font-size: 36px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
+        margin: auto;
     }
 
     & .graph {
-        grid-area: graph;
         align-self: center;
         justify-self: center;
     }
 
-    & .stats {
-        grid-area: stats;
-    }
-
-    & .arrow {
-        grid-area: arrow;
+    & .stats-section {
         display: flex;
-        justify-content: flex-end;
+        flex-direction: row;
+        margin-top: auto;
+        align-self: center;
         align-items: center;
+
+        & .stats {
+            & ul {
+                & li {
+                    color: #000;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: normal;
+                    margin-top: 20px;
+                }
+
+                /* Net income color states */
+                #net-income.positive {
+                    color: #1a7a1a;
+                }
+
+                #net-income.zero {
+                    color: #888888;
+                }
+
+                #net-income.negative {
+                    color: #940000;
+                }
+
+                /* Bulletlist Formatting */
+                & #net-income-bullet {
+                    list-style: none;
+                    margin-top: 0px;
+                }
+
+
+
+                & #taxes-bullet {
+                    margin-top: 50px;
+                }
+
+                & #taxes-bullet::marker {
+                    color: var(--taxes);
+                }
+
+                & #student-loans-bullet::marker {
+                    color: var(--student-loans);
+                }
+
+                & #housing-bullet::marker {
+                    color: var(--housing);
+                }
+
+                & #essentials-bullet::marker {
+                    color: var(--essentials);
+                }
+
+                & #lifestyle-bullet::marker {
+                    color: var(--lifestyle);
+                }
+
+                & #future-proofing-bullet::marker {
+                    color: var(--future-proofing);
+                }
+            }
+        }
+
+        & .arrow {
+            width: 48px;
+            height: 48px;
+            margin-right: 30px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
     }
-}
 
-.stats-section {
-    display: flex;
-    flex-direction: row;
-    align-self: center;
-    align-items: center;
-
-    & .arrow {
-        width: 48px;
-        height: 48px;
-        margin-right: 30px;
-    }
 
 }
 
-.graph {
-    width: 200px;
-    height: 200px;
-}
-
-.stats ul li {
-    color: #000;
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 20px;
-}
-
-#net-income-bullet {
-    list-style: none;
-    margin-top: 0px;
-}
-
-#taxes-bullet {
-    margin-top: 50px;
-}
-
-#taxes-bullet::marker {
-    color: var(--taxes);
-}
-
-#student-loans-bullet::marker {
-    color: var(--student-loans);
-}
-
-#housing-bullet::marker {
-    color: var(--housing);
-}
-
-#essentials-bullet::marker {
-    color: var(--essentials);
-}
-
-#lifestyle-bullet::marker {
-    color: var(--lifestyle);
-}
-
-#future-proofing-bullet::marker {
-    color: var(--future-proofing);
-}
-
+/* Scroll Section */
 .scrollable {
     width: 75%;
     height: 120px;
@@ -320,16 +486,117 @@ main {
     font-size: 36px;
 }
 
+
 .scrollable::-webkit-scrollbar {
     display: none;
     width: 0px;
 }
 
-.job-options {
-    font-size: 20px;
+/* Graph */
+#budget-chart {
+    max-width: 300px;
+    max-height: 300px;
 }
 
-canvas {
-    width: 250px;
-    height: 250px;
+/* Media Queries */
+@media (max-width: 600px) {
+
+    /* General Formatting */
+    body {
+        width: 100%;
+    }
+
+    a {
+        display: none;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    main {
+        height: fit-content;
+        padding: 25px 35px;
+        margin-bottom: 50px
+    }
+
+    /* Input/Output Widths */
+    .inputs {
+        width: 100%;
+        min-height: 500px;
+        height: auto;
+    }
+
+    .output {
+        width: 100%;
+        min-height: 500px;
+        height: auto;
+    }
+
+    /* Progress Bar Resizing */
+    span[id^="visible"] {
+        font-size: 24px;
+        height: 40px;
+        width: 40px;
+    }
+
+    div[id^="line"] {
+        width: 25px;
+    }
+
+    /* Page Navigation */
+    .navigation {
+        gap: 50%;
+    }
+
+    .back,
+    .next {
+        width: 50px;
+        font-size: 20px;
+    }
+
+    /* Page Sizing */
+    #current-page {
+        max-width: 100%;
+        margin-left: 2.5%;
+        grid-template-areas: "title"
+                             "search"
+                             "value";
+        row-gap: 30px;
+        align-self: center;
+        justify-items: center;
+        margin: 25px;
+        & h3 {
+            margin: 0px
+        }
+    }
+
+    #current-page [id$="selector"] {
+        font-size: 16px;
+    }
+
+    #current-page [id$="selector"] .job-options {
+        font-size: 16px;
+    }
+
+    /* Cost List */
+    #current-page:has(.item-entry) {
+        grid-template-areas: "title"
+                             "entry"
+                             "list"
+                             "total";
+        grid-template-columns: 1fr;
+        justify-content: center;
+
+        & h3 {
+            margin: 0px
+        }
+        
+        & .item-entry,
+          .item-list{
+            margin: 0px;
+        }
+    }
+
+    
 }
