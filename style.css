@@ -61,6 +61,7 @@ main {
     width: math(100% - 140px);
     height: 600px;
     padding: 50px 70px;
+    margin-bottom: 50px;
     display: flex;
     flex-flow: row wrap;
     justify-content: space-around;
